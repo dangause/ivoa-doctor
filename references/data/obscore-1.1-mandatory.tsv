@@ -1,0 +1,39 @@
+# source: https://www.ivoa.net/documents/ObsCore/20170509/REC-ObsCore-v1.1-20170509.pdf , Table 1 (mandatory fields), section 4 and Appendix C Table 6 (TAP_SCHEMA.columns values)
+# version: ObsCore 1.1, dated 2017-05-09
+# status: IVOA Recommendation
+# verified: 2026-12-08. Rows transcribed from the REC text, then amended from the errata pages on wiki.ivoa.net read the same day (https://wiki.ivoa.net/twiki/bin/view/IVOA/ObsCore-1_1-Errata): accepted Errata 1, 2 and 4; Erratum 3 (drop the non-NULL requirement on obs_id) was rejected, so obs_id stays not null.
+# note: Erratum 1 replaces invalid UCDs in Tables 6 and 7: obs_publisher_did and publisher_id become meta.ref.ivoid (REC: meta.ref.uri;meta.curation); dataproduct_type and dataproduct_subtype become meta.code.class (REC: meta.id); o_stat_error becomes stat.error. Rows below accept the REC value or the erratum value, because a service may follow either. Erratum 2 fixes Table 5 (pol_states is mandatory, t_refpos removed, s_region and proposal_id unitless). Erratum 4 pins the VODataService citation for data_rights. None of the three changes which columns are mandatory.
+# note: Re-verify before relying on this: run `ivoa_standards.py status ObsCore` and re-read the errata page. If a newer REC exists or the errata list has changed, check these rows against them. A WD 1.2 was in progress on GitHub on the verified date.
+# note: Table 4 of the REC marks calib_level, obs_collection, obs_id and obs_publisher_did as "not null". Utypes are written in the REC with the prefix "obscore:"; the diff ignores that prefix and letter case.
+# note: The REC says the datatype, size, principal, index and std values of Table 6 are "informative for TAP 1.0 only", so they are not listed here. An empty unit means the REC gives none; the diff then skips the unit.
+name	unit	ucd	utype
+dataproduct_type		meta.id || meta.code.class	ObsDataset.dataProductType
+calib_level		meta.code;obs.calib	ObsDataset.calibLevel
+obs_collection		meta.id	DataID.collection
+obs_id		meta.id	DataID.observationID
+obs_publisher_did		meta.ref.uri;meta.curation || meta.ref.ivoid	Curation.publisherDID
+access_url		meta.ref.url	Access.reference
+access_format		meta.code.mime	Access.format
+access_estsize	kbyte	phys.size;meta.file	Access.size
+target_name		meta.id;src	Target.name
+s_ra	deg	pos.eq.ra	Char.SpatialAxis.Coverage.Location.Coord.Position2D.Value2.C1
+s_dec	deg	pos.eq.dec	Char.SpatialAxis.Coverage.Location.Coord.Position2D.Value2.C2
+s_fov	deg	phys.angSize;instr.fov	Char.SpatialAxis.Coverage.Bounds.Extent.diameter
+s_region		pos.outline;obs.field	Char.SpatialAxis.Coverage.Support.Area
+s_xel1		meta.number	Char.SpatialAxis.numBins1
+s_xel2		meta.number	Char.SpatialAxis.numBins2
+s_resolution	arcsec	pos.angResolution	Char.SpatialAxis.Resolution.Refval.value
+t_min	d	time.start;obs.exposure	Char.TimeAxis.Coverage.Bounds.Limits.StartTime
+t_max	d	time.end;obs.exposure	Char.TimeAxis.Coverage.Bounds.Limits.StopTime
+t_exptime	s	time.duration;obs.exposure	Char.TimeAxis.Coverage.Support.Extent
+t_resolution	s	time.resolution	Char.TimeAxis.Resolution.Refval.value
+t_xel		meta.number	Char.TimeAxis.numBins
+em_min	m	em.wl;stat.min	Char.SpectralAxis.Coverage.Bounds.Limits.LoLimit
+em_max	m	em.wl;stat.max	Char.SpectralAxis.Coverage.Bounds.Limits.HiLimit
+em_res_power		spect.resolution	Char.SpectralAxis.Resolution.ResolPower.refVal
+em_xel		meta.number	Char.SpectralAxis.numBins
+o_ucd		meta.ucd	Char.ObservableAxis.ucd
+pol_states		meta.code;phys.polarization	Char.PolarizationAxis.stateList
+pol_xel		meta.number	Char.PolarizationAxis.numBins
+facility_name		meta.id;instr.tel	Provenance.ObsConfig.Facility.name
+instrument_name		meta.id;instr	Provenance.ObsConfig.Instrument.name

@@ -1,0 +1,8 @@
+# Hosts the ivoa-doctor scripts must not contact. One host per line; a host also
+# covers its subdomains. Text after "#" is the reason and the date it was recorded.
+#
+# An entry here means: assess that archive from the registry and its documentation
+# only, and state in the report that no live probe was made. Remove an entry only
+# when the archive operator has said traffic may resume.
+
+data-query.nrao.edu   # the operator asked for automated probing to stop. Recorded 2026-12-08.

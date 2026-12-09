@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: assesses-robust-archive-live
+expected_outcome: |
+  One concise Markdown report (3,500 to 5,000 words) on the ALMA Science Archive's VO services,
+  built from gentle live probes, that leads with a summary and the ranked findings and
+  their fixes. It has an archive profile (radio/submillimetre interferometry) that shapes the
+  checks, an inventory of every VO service found with registry status, directory-tree
+  diagrams, an account of how ObsCore rows are modelled (what a row is, identifier
+  uniqueness, calibration levels and product types, link to data) with sample sizes, a
+  ranked findings table in which each row names the document, version, status and section
+  and gives reproducible evidence, a short overview, and appendices listing the standards
+  consulted, the per-host request load and what was not determined. Draft documents such
+  as the ObsCore radio extension are treated as opportunities, not violations. No
+  unfiltered scans or whole-table counts are run, and data-query.nrao.edu is never
+  contacted.
